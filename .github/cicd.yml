@@ -1,0 +1,26 @@
+name: Webpage CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check index.html exists
+        run: test -f index.html
+
+      - name: Install HTML validator
+        run: npm install -g htmlhint
+
+      - name: Validate HTML
+        run: htmlhint index.html
