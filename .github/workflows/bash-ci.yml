@@ -17,11 +17,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install ShellCheck
-        run: sudo apt-get update && sudo apt-get install -y shellcheck
-
-      - name: Make script executable
+      - name: Make validation script executable
         run: chmod +x validate_sh.sh
 
-      - name: Run shell validation script
+      - name: Run shell syntax validation
         run: ./validate_sh.sh
