@@ -1,4 +1,4 @@
-name: Webpage CI
+name: ci-test
 
 on:
   push:
