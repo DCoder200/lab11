@@ -1,4 +1,4 @@
-name: Validate YAML
+name: Validate Shell Scripts
 
 on:
   push:
@@ -17,11 +17,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install yamllint
-        run: pip install yamllint
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
 
       - name: Make script executable
-        run: chmod +x validate_yml.sh
+        run: chmod +x validate_sh.sh
 
-      - name: Run YAML validation script
-        run: ./validate_yml.sh
+      - name: Run shell validation script
+        run: ./validate_sh.sh
