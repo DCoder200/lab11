@@ -2,7 +2,7 @@
 
 then 
 
-        echo hi $1 
+        echo hi again $1 
 
 else 
 
