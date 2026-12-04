@@ -4,10 +4,16 @@ on:
   push:
     branches:
       - main
+    paths:
+      - '**.sh'
+      - '.github/workflows/validate-shell-scripts.yml'
 
   pull_request:
     branches:
       - main
+    paths:
+      - '**.sh'
+      - '.github/workflows/validate-shell-scripts.yml'
 
 jobs:
   validate:
